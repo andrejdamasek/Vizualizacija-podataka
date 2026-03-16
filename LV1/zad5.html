@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        svg {
+            display: block;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="olympic-logo"></div>
+
+    <script>        
+        const width = 500;
+        const height = 300;
+        const radius = 45;
+        const strokeWidth = 8;
+
+        
+        const rings = [
+            { color: "Blue", x: 50, y: 120 }, 
+            { color: "Yellow", x: 100, y: 165 }, 
+            { color: "Black", x: 150, y: 120 }, 
+            { color: "Green", x: 200, y: 165 }, 
+            { color: "Red", x: 250, y: 120 }  
+        ];
+
+        
+        const svg = d3.select("#olympic-logo")
+            .append("svg")
+            .attr("width", width)
+            .attr("height", height);
+
+        
+        svg.selectAll("circle")
+            .data(rings)
+            .enter()
+            .append("circle")
+            .attr("cx", d => d.x)
+            .attr("cy", d => d.y)
+            .attr("r", radius)
+            .attr("stroke", d => d.color)
+            .attr("stroke-width", strokeWidth)
+            .attr("fill", "none");
+    </script>
+</body>
+</html>
